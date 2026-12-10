@@ -40,13 +40,16 @@
       footerStatus.textContent = "LINK STATUS: INVALID";
     } else {
       preview.textContent = target.href;
-      hint.textContent = "Kiểm tra địa chỉ đích trước khi tiếp tục. Bạn sẽ rời GHOST LINK để mở trang VuotNhanh.";
+      hint.textContent = "Đang tự động chuyển bạn đến VuotNhanh. Nếu trình duyệt không tự chuyển, hãy dùng nút bên dưới.";
       continueBtn.disabled = false;
+      const quickLink = makeQuickLink(target.href);
       continueBtn.addEventListener("click", () => {
-        try { window.location.assign(makeQuickLink(target.href)); }
-        catch (error) { hint.textContent = error.message; }
+        window.location.assign(quickLink);
       });
-      footerStatus.textContent = "LINK STATUS: READY";
+      footerStatus.textContent = "LINK STATUS: REDIRECTING";
+      window.setTimeout(() => {
+        window.location.replace(quickLink);
+      }, 500);
     }
   } else {
     gatewayMode.hidden = true;
