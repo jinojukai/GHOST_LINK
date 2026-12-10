@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="GHOST LINK — cổng liên kết tải game của GHOST HUB.">
+  <title>GHOST LINK — Gateway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/config.js"></script>
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="GHOST LINK home"><span class="brand-mark">G</span><span>GHOST<span class="brand-light">LINK</span><small>GHOST HUB NETWORK</small></span></a>
+    <span class="status"><i></i> LINK GATEWAY</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> SECURE LINK ROUTING</div>
+      <h1>ONE CLICK.<br><em>RIGHT DESTINATION.</em></h1>
+      <p class="hero-copy">Cổng trung gian liên kết tải game của GHOST HUB. Lobby và Library vẫn hoạt động độc lập — chỉ liên kết tải mới đi qua đây.</p>
+    </section>
+
+    <section class="panel" id="gateway-panel">
+      <div class="panel-head">
+        <div><div class="eyebrow">DOWNLOAD GATEWAY</div><h2 id="panel-title">SẴN SÀNG KẾT NỐI</h2></div>
+        <div class="panel-icon">↗</div>
+      </div>
+      <div id="gateway-mode" class="gateway-mode">
+        <div class="field-label">LIÊN KẾT TẢI GAME</div>
+        <div class="url-preview" id="destination-preview">Chưa có liên kết được chọn</div>
+        <p class="hint" id="mode-hint">Khi truy cập từ nút tải game GHOST HUB, liên kết đích sẽ hiển thị tại đây.</p>
+        <button class="primary-btn" id="continue-btn" disabled><span>TIẾP TỤC ĐẾN VUOTNHANH</span><b>↗</b></button>
+        <div class="notice"><span>ⓘ</span><p>Bạn sẽ được chuyển đến VuotNhanh để thực hiện quy trình của nhà cung cấp trước khi đến trang tải game.</p></div>
+      </div>
+      <div class="builder" id="builder-mode" hidden>
+        <div class="field-label">QUICK LINK BUILDER <span>ADMIN / TEST</span></div>
+        <label for="destination-input">URL tải game gốc</label>
+        <input id="destination-input" type="url" placeholder="https://example.com/game-download" autocomplete="url">
+        <p class="hint">Chỉ hỗ trợ URL HTTPS. Không nhập mật khẩu, token riêng tư hoặc đường dẫn không rõ nguồn gốc.</p>
+        <button class="primary-btn" id="generate-btn"><span>TẠO QUICK LINK</span><b>＋</b></button>
+        <div class="result" id="result-box" hidden>
+          <div class="field-label">LINK ĐÃ TẠO</div>
+          <div class="result-url" id="result-url"></div>
+          <div class="button-row"><button class="secondary-btn" id="copy-btn">SAO CHÉP</button><a class="secondary-btn" id="open-link" href="#" target="_blank" rel="noopener noreferrer">MỞ THỬ ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps">
+      <div class="step"><span>01</span><div><b>CHỌN GAME</b><small>Bấm TẢI GAME trong GHOST HUB.</small></div></div>
+      <div class="step"><span>02</span><div><b>VUOTNHANH</b><small>Thực hiện quy trình trên trang nhà cung cấp.</small></div></div>
+      <div class="step"><span>03</span><div><b>TẢI GAME</b><small>Tiếp tục đến liên kết tải gốc.</small></div></div>
+    </section>
+    <footer><span>GHOST LINK <b>•</b> POWERED BY GHOST HUB</span><span id="footer-status">LINK STATUS: READY</span></footer>
+  </main>
+</body>
+</html>
