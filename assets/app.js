@@ -1,5 +1,4 @@
 (() => {
-  const config = window.GHOST_LINK_CONFIG || {};
   const params = new URLSearchParams(window.location.search);
   const rawTarget = params.get("url");
   const panelTitle = document.getElementById("panel-title");
@@ -24,9 +23,7 @@
   }
 
   function makeQuickLink(target) {
-    if (!config.providerBase || !config.apiId) throw new Error("Thiếu cấu hình VuotNhanh.");
-    const endpoint = new URL(config.providerBase);
-    endpoint.searchParams.set("api", config.apiId);
+    const endpoint = new URL("https://axuzfjlrourdbccjdtge.supabase.co/functions/v1/gh-links/vuotnhanh");
     endpoint.searchParams.set("url", target);
     return endpoint.toString();
   }
